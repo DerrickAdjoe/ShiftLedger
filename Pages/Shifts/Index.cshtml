@@ -6,7 +6,13 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">My Shifts</h1>
-    <a asp-page="Create" class="btn btn-primary">+ Add shift</a>
+    <div class="d-flex gap-2">
+        @if (Model.Shifts.Any())
+        {
+            <a asp-page="Export" asp-route-AppFilter="@Model.AppFilter" class="btn btn-outline-secondary">Export CSV</a>
+        }
+        <a asp-page="Create" class="btn btn-primary">+ Add shift</a>
+    </div>
 </div>
 
 @if (TempData["Message"] is string message)

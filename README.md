@@ -16,6 +16,7 @@ Built with **ASP.NET Core Razor Pages, C#, Entity Framework Core and SQLite** as
 - **Dashboard** with net earnings, net per hour, net per mile and the best-paying app
 - **App ranking** that compares net $/hr across every app the driver uses
 - **Filter** the shift list by app, with a totals row for the shifts shown
+- **Export to CSV** for taxes and mileage records (opens in Excel or Google Sheets)
 - **Form validation** with clear error messages (required app, sensible ranges)
 - **Responsive design** that works on phones and desktops
 
@@ -65,7 +66,7 @@ ShiftLedger/
 │   └── EarningsCalculator.cs    # Totals, per-app summaries and rankings
 ├── Pages/
 │   ├── Index.cshtml             # Dashboard
-│   ├── Shifts/                  # List, Create, Edit, Delete pages + shared form
+│   ├── Shifts/                  # List, Create, Edit, Delete, Export pages + shared form
 │   └── Shared/_Layout.cshtml    # Navigation and page layout
 ├── wwwroot/css/site.css         # Custom styles
 └── Program.cs                   # Services, database setup and request pipeline
@@ -84,7 +85,6 @@ All calculations live in `EarningsCalculator`, separate from the pages, so the l
 
 - User accounts so several drivers can keep separate logs
 - Weekly and monthly views with charts over time
-- Export shifts to CSV for taxes and mileage deductions
 - Import earnings directly from gig app statements
 
 ## Author
