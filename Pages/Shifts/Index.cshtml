@@ -1,0 +1,65 @@
+@page
+@model ShiftLedger.Pages.Shifts.IndexModel
+@{
+    ViewData["Title"] = "My Shifts";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">My Shifts</h1>
+    <a asp-page="Create" class="btn btn-primary">+ Add shift</a>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!Model.Shifts.Any())
+{
+    <div class="text-center text-muted border rounded py-5">
+        <p class="mb-3">No shifts logged yet.</p>
+        <a asp-page="Create" class="btn btn-outline-primary">Log your first shift</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>App</th>
+                    <th class="text-end">Hours</th>
+                    <th class="text-end">Miles</th>
+                    <th class="text-end">Total pay</th>
+                    <th class="text-end">Gas</th>
+                    <th class="text-end">Net pay</th>
+                    <th class="text-end">Net $/hr</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var shift in Model.Shifts)
+                {
+                    <tr>
+                        <td class="text-nowrap">@shift.Date.ToString("MMM d, yyyy")</td>
+                        <td>@shift.App</td>
+                        <td class="text-end">@shift.HoursWorked.ToString("0.##")</td>
+                        <td class="text-end">@shift.Miles.ToString("0.#")</td>
+                        <td class="text-end">@shift.TotalPay.ToString("C")</td>
+                        <td class="text-end">@shift.GasCost.ToString("C")</td>
+                        <td class="text-end fw-semibold">@shift.NetPay.ToString("C")</td>
+                        <td class="text-end">@shift.NetPerHour.ToString("C")</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-page="Edit" asp-route-id="@shift.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <a asp-page="Delete" asp-route-id="@shift.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

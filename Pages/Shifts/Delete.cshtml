@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model ShiftLedger.Pages.Shifts.DeleteModel
+@{
+    ViewData["Title"] = "Delete Shift";
+}
+
+<h1 class="h3 mb-3">Delete shift?</h1>
+
+<div class="card mb-3" style="max-width: 32rem;">
+    <div class="card-body">
+        <h2 class="h5 card-title">@Model.Shift.App · @Model.Shift.Date.ToString("MMM d, yyyy")</h2>
+        <dl class="row mb-0">
+            <dt class="col-6">Hours worked</dt>
+            <dd class="col-6 text-end">@Model.Shift.HoursWorked.ToString("0.##")</dd>
+            <dt class="col-6">Miles</dt>
+            <dd class="col-6 text-end">@Model.Shift.Miles.ToString("0.#")</dd>
+            <dt class="col-6">Total pay</dt>
+            <dd class="col-6 text-end">@Model.Shift.TotalPay.ToString("C")</dd>
+            <dt class="col-6">Gas cost</dt>
+            <dd class="col-6 text-end">@Model.Shift.GasCost.ToString("C")</dd>
+            <dt class="col-6">Net pay</dt>
+            <dd class="col-6 text-end fw-semibold">@Model.Shift.NetPay.ToString("C")</dd>
+        </dl>
+    </div>
+</div>
+
+<p class="text-muted">This can't be undone.</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Delete shift</button>
+    <a asp-page="Index" class="btn btn-link">Cancel</a>
+</form>
