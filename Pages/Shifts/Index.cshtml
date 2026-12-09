@@ -58,9 +58,9 @@ else
                     <th>Date</th>
                     <th>App</th>
                     <th class="text-end">Hours</th>
-                    <th class="text-end">Miles</th>
-                    <th class="text-end">Total pay</th>
-                    <th class="text-end">Gas</th>
+                    <th class="text-end d-none d-lg-table-cell">Miles</th>
+                    <th class="text-end d-none d-lg-table-cell">Total pay</th>
+                    <th class="text-end d-none d-lg-table-cell">Gas</th>
                     <th class="text-end">Net pay</th>
                     <th class="text-end">Net $/hr</th>
                     <th><span class="visually-hidden">Actions</span></th>
@@ -73,9 +73,9 @@ else
                         <td class="text-nowrap">@shift.Date.ToString("MMM d, yyyy")</td>
                         <td>@shift.App</td>
                         <td class="text-end">@shift.HoursWorked.ToString("0.##")</td>
-                        <td class="text-end">@shift.Miles.ToString("0.#")</td>
-                        <td class="text-end">@shift.TotalPay.ToString("C")</td>
-                        <td class="text-end">@shift.GasCost.ToString("C")</td>
+                        <td class="text-end d-none d-lg-table-cell">@shift.Miles.ToString("0.#")</td>
+                        <td class="text-end d-none d-lg-table-cell">@shift.TotalPay.ToString("C")</td>
+                        <td class="text-end d-none d-lg-table-cell">@shift.GasCost.ToString("C")</td>
                         <td class="text-end fw-semibold">@shift.NetPay.ToString("C")</td>
                         <td class="text-end">@shift.NetPerHour.ToString("C")</td>
                         <td class="text-end text-nowrap">
@@ -89,9 +89,9 @@ else
                 <tr>
                     <td colspan="2">Total (@Model.Totals.ShiftCount)</td>
                     <td class="text-end">@Model.Totals.TotalHours.ToString("0.##")</td>
-                    <td class="text-end">@Model.Totals.TotalMiles.ToString("0.#")</td>
-                    <td class="text-end">@Model.Totals.TotalPay.ToString("C")</td>
-                    <td class="text-end">@Model.Totals.TotalGas.ToString("C")</td>
+                    <td class="text-end d-none d-lg-table-cell">@Model.Totals.TotalMiles.ToString("0.#")</td>
+                    <td class="text-end d-none d-lg-table-cell">@Model.Totals.TotalPay.ToString("C")</td>
+                    <td class="text-end d-none d-lg-table-cell">@Model.Totals.TotalGas.ToString("C")</td>
                     <td class="text-end">@Model.Totals.TotalNet.ToString("C")</td>
                     <td class="text-end">@Model.Totals.NetPerHour.ToString("C")</td>
                     <td></td>
