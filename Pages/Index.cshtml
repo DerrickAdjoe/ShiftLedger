@@ -1,10 +1,108 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Dashboard";
+    var maxRate = Model.Summary.ByApp.Any() ? Model.Summary.ByApp.Max(a => a.NetPerHour) : 0;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@if (Model.Summary.ShiftCount == 0)
+{
+    <section class="text-center py-5">
+        <h1 class="display-6 fw-semibold mb-3">Know what your gig work really pays</h1>
+        <p class="lead text-muted mb-4 mx-auto" style="max-width: 36rem;">
+            Log each shift from Instacart, Roadie, Amazon Flex and more. ShiftLedger subtracts gas
+            and shows your true earnings per hour, so you can see which app is worth your time.
+        </p>
+        <a asp-page="/Shifts/Create" class="btn btn-primary btn-lg">Log your first shift</a>
+    </section>
+    return;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-0">Dashboard</h1>
+        <p class="text-muted mb-0">Across @Model.Summary.ShiftCount @(Model.Summary.ShiftCount == 1 ? "shift" : "shifts")</p>
+    </div>
+    <a asp-page="/Shifts/Create" class="btn btn-primary">+ Add shift</a>
+</div>
+
+@* Headline numbers *@
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-label">Net earnings</div>
+            <div class="stat-value">@Model.Summary.TotalNet.ToString("C")</div>
+            <div class="stat-note">@Model.Summary.TotalPay.ToString("C") pay − @Model.Summary.TotalGas.ToString("C") gas</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-label">Net per hour</div>
+            <div class="stat-value">@Model.Summary.NetPerHour.ToString("C")</div>
+            <div class="stat-note">@Model.Summary.TotalHours.ToString("0.##") hours worked</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-label">Net per mile</div>
+            <div class="stat-value">@Model.Summary.NetPerMile.ToString("C")</div>
+            <div class="stat-note">@Model.Summary.TotalMiles.ToString("0.#") miles driven</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card stat-card-accent">
+            <div class="stat-label">Best-paying app</div>
+            <div class="stat-value">@(Model.Summary.BestApp?.App)</div>
+            <div class="stat-note">@(Model.Summary.BestApp?.NetPerHour.ToString("C")) net per hour</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    @* Ranking of apps by net $/hr *@
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title mb-3">Net $/hr by app</h2>
+                @foreach (var app in Model.Summary.ByApp)
+                {
+                    var width = maxRate > 0 ? (int)Math.Round(app.NetPerHour / maxRate * 100) : 0;
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">@app.App</span>
+                            <span>@app.NetPerHour.ToString("C") · @app.ShiftCount @(app.ShiftCount == 1 ? "shift" : "shifts")</span>
+                        </div>
+                        <div class="rate-bar"><div class="rate-bar-fill" style="width: @(Math.Max(width, 0))%"></div></div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @* Latest shifts *@
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 card-title mb-0">Recent shifts</h2>
+                    <a asp-page="/Shifts/Index" class="small">View all</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var shift in Model.RecentShifts)
+                    {
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">@shift.App</div>
+                                <div class="small text-muted">@shift.Date.ToString("MMM d, yyyy") · @shift.HoursWorked.ToString("0.##") hrs</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-semibold">@shift.NetPay.ToString("C")</div>
+                                <div class="small text-muted">@shift.NetPerHour.ToString("C")/hr</div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>

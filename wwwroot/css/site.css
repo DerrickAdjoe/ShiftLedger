@@ -1,5 +1,8 @@
+/* ---------- Base (from the template) ---------- */
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,24 +11,84 @@ html {
   }
 }
 
+body {
+  margin-bottom: 60px;
+  background-color: #f6f7f9;
+}
+
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+/* ---------- Navbar ---------- */
+.app-navbar {
+  background-color: #1f2a44;
 }
 
-body {
-  margin-bottom: 60px;
+.app-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+  color: #fff;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* ---------- Cards and tables on the light background ---------- */
+.card,
+.table-responsive {
+  background-color: #fff;
+  border-radius: 0.5rem;
+}
+
+.table-responsive {
+  border: 1px solid #e3e6ea;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+/* ---------- Dashboard stat cards ---------- */
+.stat-card {
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background-color: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 0.5rem;
+}
+
+.stat-card-accent {
+  border-color: #198754;
+  border-width: 2px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stat-note {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* ---------- Net $/hr bars ---------- */
+.rate-bar {
+  height: 0.5rem;
+  background-color: #e9ecef;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.rate-bar-fill {
+  height: 100%;
+  background-color: #198754;
+  border-radius: 1rem;
 }

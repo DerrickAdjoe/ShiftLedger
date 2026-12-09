@@ -17,11 +17,36 @@
     </div>
 }
 
+@* Filter by app *@
+<form method="get" class="row g-2 align-items-center mb-3">
+    <div class="col-auto">
+        <label for="AppFilter" class="col-form-label">Show</label>
+    </div>
+    <div class="col-auto">
+        <select asp-for="AppFilter" asp-items="new SelectList(ShiftLedger.Models.GigApps.All)"
+                class="form-select" onchange="this.form.submit()">
+            <option value="">All apps</option>
+        </select>
+    </div>
+    <noscript><div class="col-auto"><button type="submit" class="btn btn-outline-secondary">Filter</button></div></noscript>
+    @if (!string.IsNullOrWhiteSpace(Model.AppFilter))
+    {
+        <div class="col-auto"><a asp-page="Index" class="btn btn-link">Clear</a></div>
+    }
+</form>
+
 @if (!Model.Shifts.Any())
 {
     <div class="text-center text-muted border rounded py-5">
-        <p class="mb-3">No shifts logged yet.</p>
-        <a asp-page="Create" class="btn btn-outline-primary">Log your first shift</a>
+        @if (string.IsNullOrWhiteSpace(Model.AppFilter))
+        {
+            <p class="mb-3">No shifts logged yet.</p>
+            <a asp-page="Create" class="btn btn-outline-primary">Log your first shift</a>
+        }
+        else
+        {
+            <p class="mb-0">No @Model.AppFilter shifts yet.</p>
+        }
     </div>
 }
 else
@@ -60,6 +85,18 @@ else
                     </tr>
                 }
             </tbody>
+            <tfoot class="table-group-divider fw-semibold">
+                <tr>
+                    <td colspan="2">Total (@Model.Totals.ShiftCount)</td>
+                    <td class="text-end">@Model.Totals.TotalHours.ToString("0.##")</td>
+                    <td class="text-end">@Model.Totals.TotalMiles.ToString("0.#")</td>
+                    <td class="text-end">@Model.Totals.TotalPay.ToString("C")</td>
+                    <td class="text-end">@Model.Totals.TotalGas.ToString("C")</td>
+                    <td class="text-end">@Model.Totals.TotalNet.ToString("C")</td>
+                    <td class="text-end">@Model.Totals.NetPerHour.ToString("C")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
         </table>
     </div>
 }
