@@ -1,26 +1,37 @@
+using Microsoft.EntityFrameworkCore;
+using ShiftLedger.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ---- Services ----
 builder.Services.AddRazorPages();
+
+// SQLite database stored in a local file (shiftledger.db)
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("ShiftLedger")
+                      ?? "Data Source=shiftledger.db"));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Create the database and tables on first run if they don't exist yet
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.EnsureCreated();
+}
+
+// ---- Middleware pipeline ----
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapStaticAssets();
-app.MapRazorPages()
-   .WithStaticAssets();
+app.MapRazorPages().WithStaticAssets();
 
 app.Run();
